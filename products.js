@@ -100,7 +100,7 @@ window.TM_PRODUCTS = [
     reason: '1.2kg에 16인치 2560×1600 화면 — 매일 들고 다니는 대학생에게 가장 무난한 선택',
     tags: 'lg 그램 대학생 휴대용 인강 문서',
     url: 'https://tekcheck.net/products/lg-2025-ai-16-ultra5-16z90t-ga5dk-512gb-16gb-win11-home',
-    affiliateUrl: ''
+    affiliateUrl: 'https://link.coupang.com/a/jML97razQa'
   },
   {
     id: 'air13',
@@ -126,7 +126,7 @@ window.TM_PRODUCTS = [
     reason: '최대 18시간 배터리에 1.24kg — 충전기 없이 하루 종일 쓰는 맥 입문기',
     tags: '애플 맥북 에어 대학생 휴대용',
     url: 'https://prod.danawa.com/info/?pcode=77378090',
-    affiliateUrl: ''
+    affiliateUrl: 'https://link.coupang.com/a/jMMcAirIIe'
   },
   {
     id: 'book5',
@@ -152,7 +152,7 @@ window.TM_PRODUCTS = [
     reason: '숫자 키패드와 19시간 배터리 — 문서·인강·재택 사무용 표준',
     tags: '삼성 갤럭시북 사무 인강 가성비',
     url: 'https://prod.danawa.com/info/?pcode=102128069',
-    affiliateUrl: ''
+    affiliateUrl: 'https://link.coupang.com/a/jMMd6ufUSi'
   },
   {
     id: 'vivobook15',
@@ -178,7 +178,7 @@ window.TM_PRODUCTS = [
     reason: 'Windows 11 포함 100만원대 — 문서·과제·인강만 한다면 이 가격이면 충분',
     tags: '에이수스 비보북 asus 사무 가성비 윈도우',
     url: 'https://prod.danawa.com/info/?pcode=101953292',
-    affiliateUrl: ''
+    affiliateUrl: 'https://link.coupang.com/a/jMMfFEQdPw'
   },
   {
     id: 'zephyrusg14',
@@ -204,7 +204,7 @@ window.TM_PRODUCTS = [
     reason: '1.5kg·14인치 OLED 120Hz에 RTX 5060 — 휴대용 게이밍과 영상 편집을 같이 할 때',
     tags: '에이수스 rog 제피러스 asus 게임 게이밍 고성능 rt x5060 노트북',
     url: 'https://price.enuri.com/catalog/135839041',
-    affiliateUrl: ''
+    affiliateUrl: 'https://link.coupang.com/a/jMMhmcCs2K'
   },
   {
     id: 'legionpro5',
@@ -230,7 +230,7 @@ window.TM_PRODUCTS = [
     reason: '16인치 240Hz에 RTX 5060(115W), 램·SSD 슬롯 여유 — 성능 위주 게이밍·작업 겸용',
     tags: '레노버 리전 게이밍 고성능 게임 rtx 5060',
     url: 'https://price.enuri.com/catalog/137324151',
-    affiliateUrl: ''
+    affiliateUrl: 'https://link.coupang.com/a/jMMjaeIWCi'
   },
   {
     id: 'mxmaster3s',
@@ -256,7 +256,7 @@ window.TM_PRODUCTS = [
     reason: '무한휠·저소음 클릭·멀티페어링 — 노트북 하나로 여러 기기를 오가는 작업용 마우스',
     tags: '로지텍 마우스 무선 주변기기 액세서리',
     url: 'https://prod.danawa.com/info/?pcode=17171645',
-    affiliateUrl: ''
+    affiliateUrl: 'https://link.coupang.com/a/jMMkMOf216'
   },
   {
     id: 't7shield',
@@ -282,6 +282,6 @@ window.TM_PRODUCTS = [
     reason: '읽기 1,050MB/s·IP65 방수방진 — 노트북 저장공간이 부족할 때 들고 다니는 1TB',
     tags: '삼성 외장 ssd 저장장치 주변기기 액세서리',
     url: 'https://prod.danawa.com/info/?pcode=17054618',
-    affiliateUrl: ''
+    affiliateUrl: 'https://link.coupang.com/a/jMMm2h7hPE'
   }
 ];
