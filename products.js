@@ -21,7 +21,11 @@ window.TM_CONFIG = {
   disclosureText: '이 페이지는 제휴 마케팅 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.',
 
   /* 한 번에 나란히 비교할 수 있는 최대 상품 수 */
-  compareMax: 3
+  compareMax: 3,
+
+  /* 가격 표기 문구 — 확정가가 아닌 '참고가'임을 알리고, 최신가는 쿠팡에서 확인하도록 안내합니다. */
+  priceTagText: '참고가',
+  priceCheckText: '쿠팡에서 최신가 확인'
 };
 
 /* ---------------------------------------------------------------------
@@ -66,9 +70,10 @@ window.TM_PRESETS = [
 
 /* ---------------------------------------------------------------------
    상품 8종
-   가격·스펙: 2026-12-25(금) 검색 확인 기준 참고값.
-   실제 판매가·재고·구성은 판매처와 시점에 따라 다를 수 있습니다.
+   가격·스펙: 2026-12-25(금) 조사 기준 참고가.
+   실제 판매가·옵션·재고는 시점·옵션·카드할인에 따라 달라지므로 쿠팡에서 확인하세요.
    확인하지 못한 리뷰·후기는 넣지 않습니다.
+   (숫자 price 는 예산 필터·정렬용 기준값이며, 화면에는 '참고가'로 표시됩니다.)
 
    ▶ 제휴 링크 넣는 법
      affiliateUrl: ''  →  affiliateUrl: 'https://link.coupang.com/a/...'
@@ -87,7 +92,7 @@ window.TM_PRODUCTS = [
     tone: 'blue',
     price: 2019000,
     weightKg: 1.199,
-    priceNote: '쿠팡 최저가 · 2026-12-25 확인',
+    priceNote: '참고가 (실시간 판매가·옵션·재고는 쿠팡에서 확인)',
     src: 'TekCheck·다나와',
     chip: '인텔 코어 Ultra 5 225H',
     gpu: 'Arc 130T 내장',
@@ -113,7 +118,7 @@ window.TM_PRODUCTS = [
     tone: 'silver',
     price: 1340000,
     weightKg: 1.24,
-    priceNote: '쿠팡 역대최저 · 2026-12-15 기준 (출시가 1,590,000원)',
+    priceNote: '참고가 (실시간 판매가·옵션·재고는 쿠팡에서 확인)',
     src: '로우차트·다나와·에누리',
     chip: 'Apple M4 10코어',
     gpu: '8코어 GPU · 뉴럴엔진 38TOPS',
@@ -139,7 +144,7 @@ window.TM_PRODUCTS = [
     tone: 'navy',
     price: 1648990,
     weightKg: 1.55,
-    priceNote: '다나와 최저가 · 2026-11-09 갱신 · FreeDOS (Win11 구성 약 1,738,900원)',
+    priceNote: '참고가 (실시간 판매가·옵션·재고는 쿠팡에서 확인)',
     src: '다나와·에누리',
     chip: '인텔 코어 Ultra 5 225U',
     gpu: 'Intel Graphics 내장 · NPU 12TOPS',
@@ -165,7 +170,7 @@ window.TM_PRODUCTS = [
     tone: 'teal',
     price: 1069000,
     weightKg: 1.7,
-    priceNote: '다나와 최저가 · 2026-12-23 갱신 (쿠팡 1,163,030원 · 12-25)',
+    priceNote: '참고가 (실시간 판매가·옵션·재고는 쿠팡에서 확인)',
     src: '다나와·쿠알·로우차트',
     chip: '인텔 코어 5 120U',
     gpu: 'Intel Graphics 내장',
@@ -191,7 +196,7 @@ window.TM_PRODUCTS = [
     tone: 'red',
     price: 4550000,
     weightKg: 1.5,
-    priceNote: '에누리 최저가 · 2026-12-25 (32GB·2TB 구성)',
+    priceNote: '참고가 (실시간 판매가·옵션·재고는 쿠팡에서 확인)',
     src: '에누리·다나와',
     chip: 'AMD 라이젠 AI 9 HX 370',
     gpu: 'RTX 5060 8GB · TGP 90W',
@@ -217,7 +222,7 @@ window.TM_PRODUCTS = [
     tone: 'amber',
     price: 4144200,
     weightKg: 2.4,
-    priceNote: '에누리 최저가 · 2026-12-25 (32GB·2TB·Win11 설치)',
+    priceNote: '참고가 (실시간 판매가·옵션·재고는 쿠팡에서 확인)',
     src: '에누리',
     chip: '인텔 코어 i9-14900HX (24코어)',
     gpu: 'RTX 5060 8GB · TGP 115W',
@@ -243,7 +248,7 @@ window.TM_PRODUCTS = [
     tone: 'slate',
     price: 128150,
     weightKg: 0.141,
-    priceNote: '에누리·다나와 최저가 · 2026-12-24~25 · 정품 기준',
+    priceNote: '참고가 (실시간 판매가·옵션·재고는 쿠팡에서 확인)',
     src: '다나와·에누리',
     chip: '',
     gpu: '',
@@ -269,7 +274,7 @@ window.TM_PRODUCTS = [
     tone: 'olive',
     price: 373500,
     weightKg: 0.098,
-    priceNote: '에누리 최저가 · 2026-12-25 · 1TB 정품 인증',
+    priceNote: '참고가 (실시간 판매가·옵션·재고는 쿠팡에서 확인)',
     src: '에누리·다나와',
     chip: '',
     gpu: '',

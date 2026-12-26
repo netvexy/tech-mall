@@ -10,6 +10,8 @@
   var PRODUCTS = Array.isArray(root.TM_PRODUCTS) ? root.TM_PRODUCTS : [];
   var PRESETS = Array.isArray(root.TM_PRESETS) ? root.TM_PRESETS : [];
   var MAX_CMP = Number(CFG.compareMax) > 0 ? Number(CFG.compareMax) : 3;
+  var PRICE_TAG = String(CFG.priceTagText || '참고가');
+  var PRICE_CHECK = String(CFG.priceCheckText || '쿠팡에서 최신가 확인');
 
   var CATS = ['전체', '휴대용/대학생', '사무/가성비', '게임/고성능', '주변기기'];
   var BUDGETS = [0, 500000, 1500000, 2000000, 4000000, 5000000];
@@ -55,6 +57,22 @@
   function refUrl(p) {
     var v = String(p.url || '').trim();
     return isValidHttpUrl(v) ? v : '#';
+  }
+
+  /* 가격은 확정가가 아닌 참고가로 표시합니다.
+     products.js의 priceNote가 '참고가 (…)' 형태면 가격 옆 '참고가' 배지와 겹치지 않게 안쪽 안내만 뽑습니다. */
+  function priceNoteText(p) {
+    var note = String(p.priceNote || '').trim();
+    var m = note.match(/^참고가\s*\((.+)\)$/);
+    return m ? m[1].trim() : note;
+  }
+  function refPriceHTML(p) {
+    return '<div class="price-row">' +
+        '<span class="price-tag">' + esc(PRICE_TAG) + '</span>' +
+        '<span class="price">' + fmt(p.price) + '<small>원</small></span>' +
+      '</div>' +
+      '<div class="price-live">' + glyph('info') + '<span>' + esc(PRICE_CHECK) + '</span></div>' +
+      '<div class="price-note">' + esc(priceNoteText(p)) + (p.src ? ' · 출처 ' + esc(p.src) : '') + '</div>';
   }
 
   /* ---------- 필터·정렬 (화면 없이도 테스트할 수 있는 순수 함수) ---------- */
@@ -130,8 +148,10 @@
       presetState: presetState,
       getPreset: getPreset,
       affiliateUrl: affiliateUrl,
+      priceNoteText: priceNoteText,
+      refPriceHTML: refPriceHTML,
       matchesPreset: matchesPreset,
-      constants: { CATS: CATS, BUDGETS: BUDGETS, WEIGHTS: WEIGHTS, SORTS: SORTS }
+      constants: { CATS: CATS, BUDGETS: BUDGETS, WEIGHTS: WEIGHTS, SORTS: SORTS, PRICE_TAG: PRICE_TAG, PRICE_CHECK: PRICE_CHECK, MAX_CMP: MAX_CMP }
     };
     return;
   }
@@ -184,7 +204,7 @@
     var aff = affiliateUrl(p);
     var c = 'buy' + (aff ? '' : ' ghost') + (cls ? ' ' + cls : '');
     if (aff) {
-      return '<a class="' + c + '" data-buy href="' + esc(aff) + '" target="_blank" rel="sponsored noopener noreferrer"><span>구매처 보기</span><span class="buy-tag">제휴</span></a>';
+      return '<a class="' + c + '" data-buy href="' + esc(aff) + '" target="_blank" rel="sponsored noopener noreferrer"><span>쿠팡에서 최신가 보기 ↗</span><span class="buy-tag">제휴</span></a>';
     }
     return '<a class="' + c + '" data-buy href="' + esc(refUrl(p)) + '" target="_blank" rel="noopener noreferrer"><span>제품 정보·시세 보기</span></a>';
   }
@@ -203,8 +223,7 @@
           '</div>' +
         '</div>' +
         '<div>' +
-          '<div class="price">' + fmt(p.price) + '<small>원</small></div>' +
-          '<div class="price-note">' + esc(p.priceNote) + ' · 출처 ' + esc(p.src) + '</div>' +
+          refPriceHTML(p) +
         '</div>' +
         '<p class="reason">' + esc(p.reason) + '</p>' +
         '<dl class="specs">' + specRows(p) + '</dl>' +
@@ -500,7 +519,10 @@
   /* ---------- 비교 시트 ---------- */
 
   var CMP_ROWS = [
-    { label: '가격', always: true, render: function (p) { return '<b>' + fmt(p.price) + '원</b>'; } },
+    { label: '가격', always: true, render: function (p) {
+      return '<div class="price-row cmp-price"><span class="price-tag">' + esc(PRICE_TAG) + '</span><b>' + fmt(p.price) + '원</b></div>' +
+        '<div class="price-live">' + esc(PRICE_CHECK) + '</div>';
+    } },
     { label: 'CPU·칩', key: 'chip' },
     { label: 'GPU', key: 'gpu' },
     { label: 'RAM', key: 'ram' },
@@ -543,6 +565,7 @@
     html += '<div class="lab">링크</div>';
     list.forEach(function (p) { html += '<div class="val">' + ctaHTML(p, 'buy-sm') + '</div>'; });
     html += '</div>';
+    html += '<p class="cmp-note">표시 가격은 ' + esc(PRICE_TAG) + '이며, 실시간 판매가·옵션·재고는 쿠팡에서 확인하세요.</p>';
     sheetBodyEl.innerHTML = html;
   }
 

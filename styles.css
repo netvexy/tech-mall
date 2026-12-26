@@ -122,6 +122,7 @@ header{padding:calc(18px + env(safe-area-inset-top)) 0 12px}
 
 .listhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px;font-size:13px;font-weight:700}
 .listhead .mini{font-weight:500;font-size:12.5px;color:var(--quiet)}
+.price-guide{margin:-4px 2px 12px;font-size:12px;color:var(--quiet);line-height:1.45}
 
 /* ---------- 상품 카드 ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
@@ -142,8 +143,12 @@ header{padding:calc(18px + env(safe-area-inset-top)) 0 12px}
 .cat{font-size:12px;color:var(--quiet);line-height:1.3}
 .name{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin:2px 0 0}
 .model{font-size:12px;color:var(--quiet);margin-top:2px}
+.price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price-tag{display:inline-block;font-size:11px;font-weight:700;line-height:1.35;padding:2px 7px;border-radius:999px;background:var(--fill);color:var(--quiet);white-space:nowrap}
 .price{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .price small{font-size:14px;font-weight:600;color:var(--quiet);margin-left:2px}
+.price-live{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--text)}
+.price-live .glyph{width:14px;height:14px;color:var(--quiet);vertical-align:0}
 .price-note{font-size:12px;color:var(--quiet);line-height:1.4;margin-top:3px}
 .reason{margin:0;font-size:14px;line-height:1.5}
 .specs{margin:0;background:var(--fill);border-radius:var(--r-s);padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12.5px;line-height:1.4}
@@ -210,6 +215,10 @@ footer{margin-top:18px;display:grid;gap:14px}
 .cmp-table{display:grid;gap:10px;font-size:12.5px;line-height:1.4;min-width:0}
 .cmp-table .lab{color:var(--quiet);font-size:12px;padding-top:1px}
 .cmp-table .val{min-width:0}
+.cmp-price{gap:4px}
+.cmp-price b{font-size:15px;letter-spacing:-.01em}
+.cmp-price + .price-live{font-size:11.5px;font-weight:600;color:var(--quiet)}
+.cmp-note{margin:12px 0 0;font-size:12px;color:var(--quiet);line-height:1.5}
 .cmp-table .th{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:12.5px;line-height:1.3;min-width:0}
 .pic.pic-sm{width:34px;height:34px;border-radius:11px}
 .pic.pic-sm svg{width:20px;height:20px}
