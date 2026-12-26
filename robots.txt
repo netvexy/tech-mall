@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# GitHub Pages 예: https://<GitHub아이디>.github.io/tech-mall-public/sitemap.xml
+# 직접 도메인 예: https://notebook.example.com/sitemap.xml
+Sitemap: https://netvexy.github.io/tech-mall/sitemap.xml

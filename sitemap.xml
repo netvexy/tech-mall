@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  도메인 자리표시자 안내
+    · GitHub Pages(프로젝트 페이지): https://<GitHub아이디>.github.io/tech-mall-public/
+    · 루트 도메인: https://notebook.example.com/
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://netvexy.github.io/tech-mall/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
